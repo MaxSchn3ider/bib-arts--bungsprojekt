@@ -1,6 +1,6 @@
 <?php 
 
-session_start();
+session_start();;;
 
 spl_autoload_register(function ($className) {
     if (substr($className, 0, 5) !== 'Blog\\') {
