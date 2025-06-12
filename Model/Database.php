@@ -10,10 +10,10 @@ abstract class Database {
     /**
      * Zugangsdaten für die Datenbank 
      */
-    private $dbName = "vr_contact"; //Datenbankname
+    private $dbName = "pbbfa23csc_bibarts"; //Datenbankname
     private $linkName = "localhost"; //Datenbank-Server
-    private $user = "root"; //Benutzername
-    private $pw = "root"; //Passwort
+    private $user = "pbbfa23csc"; //Benutzername
+    private $pw = "gfDVACEQ9BZr"; //Passwort
     
     /**
      * Stellt eine Verbindung zur Datenbank her
