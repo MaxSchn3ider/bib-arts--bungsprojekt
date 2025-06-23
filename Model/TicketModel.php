@@ -28,4 +28,24 @@ class TicketModel extends Database {
 
         return true;
     }
+
+    public function hasTicket($userId, $eventId) {
+        $sql = "SELECT * FROM ticket WHERE userId = :userId AND eventId = :eventId";
+
+        $pdo = $this->linkDB();
+        $params = array(
+            ":userId" => $userId,
+            ":eventId" => $eventId,
+        );
+
+        try {
+            $sth = $pdo->prepare($sql);
+            $sth->execute($params);
+            return $sth->fetchAll(\PDO::FETCH_ASSOC);
+
+        } catch (PDOException $e) {
+            new \Blog\Library\ErrorMsg("Fehler beim Lesen der Daten.", $e);
+            die;
+        }
+    }
 }
