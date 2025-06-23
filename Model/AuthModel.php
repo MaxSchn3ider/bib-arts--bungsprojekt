@@ -161,7 +161,7 @@ class AuthModel extends Database
 
 
             $sql = "UPDATE user 
-                    SET password = :password AND validUntil = :validUntil
+                    SET password = :password, validUntil = :validUntil
                     WHERE email = :email";
 
             $stmt = $pdo->prepare($sql);
