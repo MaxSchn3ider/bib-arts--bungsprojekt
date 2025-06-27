@@ -61,8 +61,8 @@ a {
 }
 
 .inhalt {
-    display: grid;
-    height: 40em;
+    display: flex;
+    height: 10px;
     justify-content: center;
     align-items: center;
     width: 100%;
@@ -116,5 +116,21 @@ a {
     background-position: center;
     background-size: contain;
     justify-self: right;
+    border-radius: 10px;
+}
+.beispiel-austellung2-img {
+    background-image: url("../images/beispiel-austellung2.png");
+    background-position: center;
+    background-size: contain;
+    justify-self: right;
+    border-radius: 10px;
+}
+
+.login-container {
+    position: absolute;
+    top: 200px;
+    background-color: #BAC8D4;
+    width: 900px;
+    height: 450px;
     border-radius: 10px;
 }
