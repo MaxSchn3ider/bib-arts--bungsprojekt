@@ -1,0 +1,13 @@
+<?php
+include dirname(__DIR__).'/header.phtml';
+?>
+
+<?php if (isset($errors)) echo $errors["login"]?>
+    <div class="msg">
+        <p>Login für user <?php echo $_SESSION["user"] ?>erfolgreich</p>
+        <a href="?controller=Welcome&do=showWelcome">Weiter</a>
+    </div>
+
+
+
+<?php include dirname(__DIR__).'/footer.phtml'; ?>
