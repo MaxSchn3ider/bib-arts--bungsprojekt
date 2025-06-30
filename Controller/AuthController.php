@@ -28,7 +28,6 @@ class AuthController
             'validData' => $_SESSION['auth_validData'] ?? []
         ]);
         unset($_SESSION['auth_errors'], $_SESSION['auth_validData']);
-        $this->view->render('auth/form');
     }
 
     public function login() {
