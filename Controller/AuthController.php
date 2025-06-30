@@ -30,6 +30,21 @@ class AuthController
         unset($_SESSION['auth_errors'], $_SESSION['auth_validData']);
     }
 
+    public function showRegistrationForm()
+    {
+        $this->view->setVars([
+            'labels' => [
+                "email" => "E-Mail-Adresse",
+                "password" => "Passwort",
+                "password_repeat" => "Passwort wiederholen",
+                "old_password" => "Altes Passwort"
+            ],
+            'errors' => $_SESSION['auth_errors'] ?? [],
+            'validData' => $_SESSION['auth_validData'] ?? []
+        ]);
+        unset($_SESSION['auth_errors'], $_SESSION['auth_validData']);
+    }
+
     public function login() {
         $email = $_POST['email'];
         $password = $_POST['password'];
