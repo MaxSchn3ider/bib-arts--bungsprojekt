@@ -21,9 +21,9 @@ class StandortController {
 
     public function createStandort() {
         $data = [
-            'straße' => $_POST['straße'],
+            'strasse' => $_POST['strasse'],
             'hausnr' => $_POST['hausnr'],
-            'postleitzahl' => $_POST['postleitzahl'],
+            'plz' => $_POST['plz'],
             'ort' => $_POST['ort'],
             'land' => $_POST['land'],
             'tel' => $_POST['tel'],
@@ -40,17 +40,17 @@ class StandortController {
     }
 
     public function updateStandort() {
-        $id = $_POST['standortid'];
         $data = [
-            'straße' => $_POST['straße'],
+            'strasse' => $_POST['strasse'],
             'hausnr' => $_POST['hausnr'],
-            'postleitzahl' => $_POST['postleitzahl'],
+            'plz' => $_POST['plz'],
             'ort' => $_POST['ort'],
             'land' => $_POST['land'],
             'tel' => $_POST['tel'],
             'email' => $_POST['email']
-            ];
-        $erg = $this->model->updateStandort($id, $data);
+        ];
+        $standortid = $_POST['standortid'];
+        $erg = $this->model->updateStandort($standortid, $data);
         $this->view->setVars(['standort' => $erg]);
     }
 

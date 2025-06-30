@@ -23,8 +23,8 @@ class GutscheinController {
         $data = [
             'code' => $_POST['code'] ?? null,
             'rabatt' => $_POST['rabatt'] ?? null,
-            'eventid' => $_POST['eventid'] ?? null,
-            'gültigkeit' => $_POST['gültigkeit'] ?? null
+            'ausstellungid' => $_POST['ausstellungid'] ?? null,
+            'gueltigkeit' => $_POST['gueltigkeit'] ?? null
         ];
         $erg = $this->model->createGutschein($data);
         $this->view->setVars(['gutschein' => $erg]);
@@ -44,8 +44,8 @@ class GutscheinController {
             $data = [
                 'code' => $_POST['code'] ?? null,
                 'rabatt' => $_POST['rabatt'] ?? null,
-                'eventid' => $_POST['eventid'] ?? null,
-                'gültigkeit' => $_POST['gültigkeit'] ?? null
+                'ausstellungid' => $_POST['ausstellungid'] ?? null,
+                'gueltigkeit' => $_POST['gueltigkeit'] ?? null
             ];
             $this->model->updateGutschein($id, $data);
     }

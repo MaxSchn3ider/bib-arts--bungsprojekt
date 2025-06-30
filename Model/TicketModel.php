@@ -21,13 +21,13 @@ class TicketModel extends Database {
 
     public function buyTicket($data) {
         $pdo = $this->linkDB();
-        $sql = "INSERT INTO Ticket (userid, eventid, kaufdatum, gültigkeitsdatum)
-                VALUES (:userid, :eventid, :kaufdatum, :gültigkeitsdatum);";
+        $sql = "INSERT INTO Ticket (userid, ausstellungid, kaufdatum, gueltigkeit)
+                VALUES (:userid, :ausstellungid, :kaufdatum, :gueltigkeit);";
         $params = [
             ":userid" => $data['userid'],
-            ":eventid" => $data['eventid'],
+            ":ausstellungid" => $data['ausstellungid'],
             ":kaufdatum" => $data['kaufdatum'],
-            ":gültigkeitsdatum" => $data['gültigkeitsdatum']
+            ":gueltigkeit" => $data['gueltigkeit']
         ];
         try {
             $sth = $pdo->prepare($sql);
@@ -39,12 +39,12 @@ class TicketModel extends Database {
         }
     }
 
-    public function hasTicket($userid, $eventid) {
+    public function hasTicket($userid, $ausstellungid) {
         $pdo = $this->linkDB();
-        $sql = "SELECT COUNT(*) as count FROM Ticket WHERE userid = :userid AND eventid = :eventid;";
+        $sql = "SELECT COUNT(*) as count FROM Ticket WHERE userid = :userid AND ausstellungid = :ausstellungid;";
         $params = [
             ":userid" => $userid,
-            ":eventid" => $eventid
+            ":ausstellungid" => $ausstellungid
         ];
         try {
             $sth = $pdo->prepare($sql);

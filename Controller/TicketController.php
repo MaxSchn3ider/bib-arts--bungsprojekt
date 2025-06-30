@@ -22,9 +22,9 @@ class TicketController {
     public function buyTicket() {
         $data = [
             'userid' => $_POST['userid'],
-            'eventid' => $_POST['eventid'],
+            'ausstellungid' => $_POST['ausstellungid'],
             'kaufdatum' => date('Y-m-d'),
-            'gültigkeitsdatum' => $_POST['gültigkeitsdatum']
+            'gueltigkeit' => $_POST['gueltigkeit']
         ];
         $erg = $this->ticketModel->buyTicket($data);
         $this->view->setVars(['ticket' => $erg]);
