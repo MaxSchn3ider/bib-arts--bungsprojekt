@@ -1,7 +1,7 @@
-<?php include dirname(__DIR__) . '/header.phtml'; ?>
-
-    <h2>Alle News</h2>
-
+<?php
+include dirname(__DIR__).'/header.phtml';
+?>
+<h2>Alle News</h2>
 <?php if (!empty($news)): ?>
     <table>
         <thead>
@@ -24,5 +24,6 @@
 <?php else: ?>
     <p>Derzeit sind keine News verfügbar.</p>
 <?php endif; ?>
-
-<?php include dirname(__DIR__) . '/footer.phtml'; ?>
+<?php
+include dirname(__DIR__).'/footer.phtml';
+?>

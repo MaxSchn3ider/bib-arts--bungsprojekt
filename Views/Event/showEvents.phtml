@@ -1,7 +1,7 @@
-<?php include dirname(__DIR__) . '/header.phtml'; ?>
-
-    <h2>Alle Ausstellungen</h2>
-
+<?php
+include dirname(__DIR__).'/header.phtml';
+?>
+<h2>Alle Ausstellungen</h2>
 <?php if (!empty($events)): ?>
     <table>
         <thead>
@@ -28,5 +28,6 @@
 <?php else: ?>
     <p>Derzeit sind keine Ausstellungen verfügbar.</p>
 <?php endif; ?>
-
-<?php include dirname(__DIR__) . '/footer.phtml'; ?>
+<?php
+include dirname(__DIR__).'/footer.phtml';
+?>

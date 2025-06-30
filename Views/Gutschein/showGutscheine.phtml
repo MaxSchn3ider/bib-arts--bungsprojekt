@@ -1,7 +1,8 @@
-<?php include dirname(__DIR__) . '/header.phtml'; ?>
-
-    <h2>Alle Gutscheine</h2>
-    <a href="?controller=Gutschein&do=createGutscheinForm">Neuen Gutschein anlegen</a>
+<?php
+include dirname(__DIR__).'/header.phtml';
+?>
+<h2>Alle Gutscheine</h2>
+<a href="?controller=Gutschein&do=createGutscheinForm">Neuen Gutschein anlegen</a>
 <?php if (!empty($gutscheine)): ?>
     <table border="1" cellpadding="8" cellspacing="0">
         <thead>
@@ -31,5 +32,6 @@
 <?php else: ?>
     <p>Keine Gutscheine vorhanden.</p>
 <?php endif; ?>
-
-<?php include dirname(__DIR__) . '/footer.phtml'; ?>
+<?php
+include dirname(__DIR__).'/footer.phtml';
+?>
