@@ -76,7 +76,7 @@ class AuthController
         }
 
         if ($this->pwRequirementCheck($data['password'])) {
-            $errors
+            $errors['password'] = "Passwort muss mindestens 8 Zeichen lang sein und mindestens ein Großbuchstabe, ein Kleinbuchstabe, eine Zahl und ein Sonderzeichen enthalten.";
         }
 
         if (empty($errors)) {
