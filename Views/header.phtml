@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="HTML-5">
     <head>
         <title>VR Contact</title>
         <meta charset="UTF-8" />
@@ -7,19 +7,15 @@
         <link href="CSS/style.css" rel="stylesheet" type="text/css" />
     </head>
     <body>
-        <div id="wrapper">
-        <nav>
-            <div id="metanavi">
-                <a href="#">Anmelden</a>
+    <div id="wrapper">
+        <nav id="navigation">
+            <div class="link-container">
+                <div id="logo" ><a class="link-logo" href="#"></a></div>
+                <a id="link-tickets" class="links" href="#">Tickets</a>
+                <a id="link-infos" class="links" href="?controller=Welcome&do=showWelcome">Infos</a>
+                <a id="link-profil" class="links" href="?controller=Contact&do=showContactForm">Profil</a>
+                <div id="profile-picture"></div>
             </div>
-            <h1><span>V</span>irtual <span>R</span>evolution</h1>
-            <ul>
-                <li><a href="?controller=Welcome&do=showWelcome">Willkommen</a></li>
-                <li><a href="#">Projekte</a></li>
-                <li><a href="#">Workshops</a></li>
-                <li><a href="?controller=Contact&do=showContactForm">Kontakt</a></li>
-                
-            </ul>
         </nav>
-        
-        <main>
+    </body>
+</html>
