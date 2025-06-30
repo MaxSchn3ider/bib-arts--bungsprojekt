@@ -2,12 +2,32 @@
 include dirname(__DIR__).'/header.phtml';
 ?>
 
-<?php if (isset($errors)) echo $errors["login"]?>
+<?php if (!empty($errors['login'])): ?>
+    <div class="error">
+        <?php echo htmlspecialchars($errors['login']); ?>
+    </div>
+
+<?php elseif (!empty($loginSuccess)): ?>
     <div class="msg">
-        <p>Login für user <?php echo $_SESSION["user"] ?>erfolgreich</p>
+        <p>Login für Benutzer <?php echo htmlspecialchars($_SESSION["user"]); ?> erfolgreich</p>
         <a href="?controller=Welcome&do=showWelcome">Weiter</a>
     </div>
 
+<?php else: ?>
+    <!-- Formular anzeigen -->
+    <form method="post">
+        <input type="hidden" name="controller" value="Auth">
+        <input type="hidden" name="do" value="login">
+
+        <label for="email">E-Mail:</label>
+        <input type="email" name="email" id="email" value="<?= htmlspecialchars($validData['email'] ?? '') ?>">
+
+        <label for="password">Passwort:</label>
+        <input type="password" name="password" id="password">
+
+        <button type="submit">Einloggen</button>
+    </form>
+<?php endif; ?>
 
 
 <?php include dirname(__DIR__).'/footer.phtml'; ?>
