@@ -9,12 +9,13 @@ CREATE TABLE User (
     nachname VARCHAR(50),
     strasse VARCHAR(100),
     hausnr VARCHAR(10),
-    postleitzahl VARCHAR(10),
+    plz VARCHAR(10),
     ort VARCHAR(50),
     land VARCHAR(50),
     tel VARCHAR(20),
     email VARCHAR(100) UNIQUE,
     isAdmin BOOLEAN DEFAULT FALSE,
+    validUntil DATETIME NOT NULL DEFAULT '3025-01-01 00:00:00',
     password VARCHAR(255)
 );
 
@@ -39,6 +40,7 @@ CREATE TABLE Ausstellung (
     name VARCHAR(100),
     beschreibung TEXT,
     max_tickets INT,
+    eintrittspreis DECIMAL(5,2),
     FOREIGN KEY (standortid) REFERENCES Standort(standortid)
 );
 
@@ -49,7 +51,6 @@ CREATE TABLE Ticket (
     ausstellungid INT,
     kaufdatum DATE,
     gueltigkeit DATE,
-    preis DECIMAL(10,2),
     FOREIGN KEY (userid) REFERENCES User(userid),
     FOREIGN KEY (ausstellungid) REFERENCES Ausstellung(austellungid)
 );
@@ -74,11 +75,12 @@ CREATE TABLE News (
 
 
 
--- User-Daten
-INSERT INTO User (vorname, nachname, strasse, hausnr, postleitzahl, ort, land, tel, email, isAdmin, password)
+-- User-Daten (Passwort: passwort123)
+INSERT INTO User (vorname, nachname, strasse, hausnr, plz, ort, land, tel, email, isAdmin, password)
 VALUES
-    ('Max', 'Muster', 'Musterstraße', '1', '12345', 'Musterstadt', 'Deutschland', '0123456789', 'max@muster.de', FALSE, 'passwort123'),
-    ('Anna', 'Beispiel', 'Beispielweg', '5a', '54321', 'Beispielstadt', 'Deutschland', '0987654321', 'anna@beispiel.de', TRUE, 'adminpass');
+
+    ('Max', 'Muster', 'Musterstraße', '1', '12345', 'Musterstadt', 'Deutschland', '0123456789', 'max@muster.de', FALSE, '$2y$10$VAj.C0XHPUxV4oXS6b79aumlg5fBMPPx5FPqgkQSIQeBLh0WtYmKy'),
+    ('Anna', 'Beispiel', 'Beispielweg', '5a', '54321', 'Beispielstadt', 'Deutschland', '0987654321', 'anna@beispiel.de', TRUE, '$2y$10$cnPBpkvLbdpDxzYvxlQg9uVp5y8ggr2SWL8NAMg9zk.3QnnEl.MGq');
 
 -- Standort-Daten
 INSERT INTO Standort (strasse, hausnr, plz, ort, land, tel, email)
@@ -87,10 +89,10 @@ VALUES
     ('Kunstallee', '22b', '50667', 'Köln', 'Deutschland', '0221123456', 'info@kunst-koeln.de');
 
 -- Ausstellung-Daten
-INSERT INTO Ausstellung (standortid, datum_von, datum_bis, name, beschreibung, max_tickets)
+INSERT INTO Ausstellung (standortid, datum_von, datum_bis, name, beschreibung, max_tickets, eintrittspreis)
 VALUES
-    (1, '2025-07-01', '2025-08-31', 'Moderne Meisterwerke', 'Eine Sammlung moderner Kunstwerke aus Europa.', 200),
-    (2, '2025-09-10', '2025-10-20', 'Kunst der Antike', 'Ausstellung antiker Skulpturen und Gemälde.', 150);
+    (1, '2025-07-01', '2025-08-31', 'Moderne Meisterwerke', 'Eine Sammlung moderner Kunstwerke aus Europa.', 200, 19.99),
+    (2, '2025-09-10', '2025-10-20', 'Kunst der Antike', 'Ausstellung antiker Skulpturen und Gemälde.', 150, 39.99);
 
 -- Gutschein-Daten (Spaltennamen korrigiert)
 INSERT INTO Gutschein (code, rabatt, ausstellungid, gueltigkeit)
@@ -99,46 +101,13 @@ VALUES
     ('HERBST25', 25, 2, '2025-10-15');
 
 -- Ticket-Daten (Spaltennamen korrigiert)
-INSERT INTO Ticket (userid, ausstellungid, kaufdatum, gueltigkeit, preis)
+INSERT INTO Ticket (userid, ausstellungid, kaufdatum, gueltigkeit)
 VALUES
-    (1, 1, '2025-06-01', '2025-07-15', 12.50),
-    (2, 2, '2025-06-05', '2025-09-15', 10.00);
+    (1, 1, '2025-06-01', '2025-07-15'),
+    (2, 2, '2025-06-05', '2025-09-15');
 
 -- News-Daten
 INSERT INTO News (name, beschreibung, datum)
 VALUES
     ('Neuer Standort eröffnet', 'Unsere Galerie in Köln ist jetzt geöffnet!', '2025-06-01'),
     ('Frühbucher-Rabatt', 'Sichern Sie sich jetzt 15% Rabatt auf unsere Sommerausstellung.', '2025-05-20');
-
---Änderungen:
-
-ALTER TABLE austellung
-    ADD preis decimal NOT NULL
-
-ALTER TABLE ticket
-    DROP COLUMN preis
-
-
-ALTER TABLE user
-    MODIFY COLUMN userid INT NOT NULL AUTO_INCREMENT;
-
-ALTER TABLE ticket
-    MODIFY COLUMN ticketid INT NOT NULL AUTO_INCREMENT;
-
-ALTER TABLE standort
-    MODIFY COLUMN standortid INT NOT NULL AUTO_INCREMENT;
-
-ALTER TABLE news
-    MODIFY COLUMN newsid INT NOT NULL AUTO_INCREMENT;
-
-ALTER TABLE gutschein
-    MODIFY COLUMN gutscheinid INT NOT NULL AUTO_INCREMENT;
-
-ALTER TABLE ausstellung
-    MODIFY COLUMN austellungid INT NOT NULL AUTO_INCREMENT;
-
-ALTER TABLE user
-    MODIFY COLUMN isAdmin BOOLEAN DEFAULT FALSE;
-
-ALTER TABLE user
-    ADD validUntil DATETIME NOT NULL DEFAULT '3025-01-01 00:00:00';

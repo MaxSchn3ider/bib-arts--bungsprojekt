@@ -1,69 +1,54 @@
 <?php
 include dirname(__DIR__) . '/header.phtml';
 ?>
+
 <div class="inhalt">
     <div class="login-container">
         <h1>Registrieren</h1>
-        <form class="form-horizontal" action="#" method="post">
+        <form class="form-horizontal" action="index.php" method="post">
+            <input type="hidden" name="controller" value="Auth">
+            <input type="hidden" name="do" value="register">
             <label>
-                <input class="input-vorname" type="text" placeholder="Vorname">
+                <input class="input-vorname" type="text" name="vorname" placeholder="Vorname">
             </label>
-        </form>
-        <form class="form-horizontal" action="#" method="post">
             <label>
-                <input class="input-nachname" type="text" placeholder="Nachname">
+                <input class="input-nachname" type="text" name="nachname" placeholder="Nachname">
             </label>
-        </form>
-        <form class="form-horizontal" action="#" method="post">
             <label>
-                <input class="input-email" type="text" placeholder="E-Mail">
+                <input class="input-email" type="text" name="email" placeholder="E-Mail">
             </label>
-        </form>
-        <form class="form-horizontal" action="#" method="post">
             <label>
-                <input class="input-passwort" type="text" placeholder="Passwort">
+                <input class="input-passwort" type="password" name="password" placeholder="Passwort">
             </label>
-        </form>
-        <form class="form-horizontal" action="#" method="post">
             <label>
-                <input class="input-passwort-repeat" type="text" placeholder="Passwort wiederholen">
+                <input class="input-passwort-repeat" type="password" name="password_repeat" placeholder="Passwort wiederholen">
             </label>
-        </form>
-        <form class="form-horizontal" action="#" method="post">
             <label>
-                <input class="input-strasse" type="text" placeholder="Straße">
+                <input class="input-strasse" type="text" name="strasse" placeholder="Straße">
             </label>
-        </form>
-        <form class="form-horizontal" action="#" method="post">
             <label>
-                <input class="input-hausnr" type="text" placeholder="Hausnr.">
+                <input class="input-hausnr" type="text" name="hausnr" placeholder="Hausnr.">
             </label>
-        </form>
-        <form class="form-horizontal" action="#" method="post">
             <label>
-                <input class="input-postleitzahl" type="text" placeholder="Postleitzahl">
+                <input class="input-postleitzahl" type="text" name="plz" placeholder="Postleitzahl">
             </label>
-        </form>
-        <form class="form-horizontal" action="#" method="post">
             <label>
-                <input class="input-ort" type="text" placeholder="Ort">
+                <input class="input-ort" type="text" name="ort" placeholder="Ort">
             </label>
-        </form>
-        <form class="form-horizontal" action="#" method="post">
             <label>
-                <input class="input-land" type="text" placeholder="Land">
+                <input class="input-land" type="text" name="land" placeholder="Land">
             </label>
-        </form>
-        <form class="form-horizontal" action="#" method="post">
             <label>
-                <input class="input-tel" type="text" placeholder="Telefonnr.">
+                <input class="input-tel" type="text" name="tel" placeholder="Telefonnr.">
             </label>
+            <button class="button-register" type="submit">Registrieren</button>
         </form>
-        <button class="button-register">Registrieren</button>
         <div style="text-align:center; margin-top: 1.5em;">
-        <a href="?controller=Auth&do=showAuthForm" class="login-link">Bereits registriert? Hier einloggen</a>
+            <a href="?controller=Auth&do=showAuthForm" class="login-link">Bereits registriert? Hier einloggen</a>
+        </div>
     </div>
 </div>
+
 <?php
 include dirname(__DIR__) . '/footer.phtml';
 ?>
