@@ -1,7 +1,7 @@
 <?php
 include dirname(__DIR__).'/header.phtml';
 ?>
-<h2>Alle Ausstellungen</h2>
+<h2>Alle Events</h2>
 <?php if (!empty($events)): ?>
     <table>
         <thead>
@@ -17,16 +17,16 @@ include dirname(__DIR__).'/header.phtml';
         <?php foreach ($events as $event): ?>
             <tr>
                 <td><?php echo htmlspecialchars($event['name']); ?></td>
-                <td><?php echo nl2br(htmlspecialchars($event['beschreibung'])); ?></td>
-                <td><?php echo date('d.m.Y', strtotime($event['datum_von'])); ?></td>
-                <td><?php echo date('d.m.Y', strtotime($event['datum_bis'])); ?></td>
+                <td><?php echo nl2br(htmlspecialchars($event['description'])); ?></td>
+                <td><?php echo date('d.m.Y', strtotime($event['start_date'])); ?></td>
+                <td><?php echo date('d.m.Y', strtotime($event['end_date'])); ?></td>
                 <td><?php echo (int) $event['max_tickets']; ?></td>
             </tr>
         <?php endforeach; ?>
         </tbody>
     </table>
 <?php else: ?>
-    <p>Derzeit sind keine Ausstellungen verfügbar.</p>
+    <p>Derzeit sind keine Events verfügbar.</p>
 <?php endif; ?>
 <?php
 include dirname(__DIR__).'/footer.phtml';

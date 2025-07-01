@@ -8,11 +8,11 @@ class EventModel extends Database {
 
     public function getEvents() {
         $pdo = $this->linkDB();
-        $sql = "SELECT * FROM ausstellung ORDER BY datum_von DESC;";
+        $sql = "SELECT * FROM event ORDER BY start_date ASC;";
         try {
-            $sth = $pdo->prepare($sql);
-            $sth->execute();
-            return $sth->fetchAll(\PDO::FETCH_ASSOC);
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute();
+            return $stmt->fetchAll(\PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
             new \Blog\Library\ErrorMsg("Fehler beim Lesen der Events.", $e);
             die;
@@ -21,11 +21,12 @@ class EventModel extends Database {
 
     public function getEvent($id) {
         $pdo = $this->linkDB();
-        $sql = "SELECT * FROM ausstellung WHERE ausstellungid = :id;";
+        $sql = "SELECT * FROM event WHERE event_id = :event_id;";
+        $params = [":event_id" => $id];
         try {
-            $sth = $pdo->prepare($sql);
-            $sth->execute([":id" => $id]);
-            return $sth->fetch(\PDO::FETCH_ASSOC);
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute($params);
+            return $stmt->fetch(\PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
             new \Blog\Library\ErrorMsg("Fehler beim Lesen des Events.", $e);
             die;
@@ -34,20 +35,29 @@ class EventModel extends Database {
 
     public function updateEvent($id, $data) {
         $pdo = $this->linkDB();
-        $sql = "UPDATE ausstellung SET standortid = :standortid, datum_von = :datum_von, datum_bis = :datum_bis, name = :name, beschreibung = :beschreibung, max_tickets = :max_tickets, preis = :preis WHERE ausstellungid = :id;";
+        $sql = "UPDATE event SET
+                    name = :name,
+                    description = :description,
+                    location_id = :location_id,
+                    start_date = :start_date,
+                    end_date = :end_date,
+                    max_tickets = :max_tickets,
+                    ticket_price = :ticket_price
+                WHERE event_id = :event_id;";
         $params = [
-            ":standortid" => $data['standortid'],
-            ":datum_von" => $data['datum_von'],
-            ":datum_bis" => $data['datum_bis'],
             ":name" => $data['name'],
-            ":beschreibung" => $data['beschreibung'],
+            ":description" => $data['description'],
+            ":location_id" => $data['location_id'],
+            ":start_date" => $data['start_date'],
+            ":end_date" => $data['end_date'],
             ":max_tickets" => $data['max_tickets'],
-            ":preis" => $data['preis'],
-            ":id" => $id
+            ":ticket_price" => $data['ticket_price'],
+            ":event_id" => $id
         ];
         try {
             $sth = $pdo->prepare($sql);
             $sth->execute($params);
+            return $sth;
         } catch (PDOException $e) {
             new \Blog\Library\ErrorMsg("Fehler beim Aktualisieren des Events.", $e);
             die;
@@ -56,32 +66,35 @@ class EventModel extends Database {
 
     public function createEvent($data) {
         $pdo = $this->linkDB();
-        $sql = "INSERT INTO ausstellung (standortid, datum_von, datum_bis, name, beschreibung, max_tickets, preis) VALUES (:standortid, :datum_von, :datum_bis, :name, :beschreibung, :max_tickets, :preis);";
+        $sql = "INSERT INTO event (name, description, location_id, start_date, end_date, max_tickets, ticket_price)
+                VALUES (:name, :description, :location_id, :start_date, :end_date, :max_tickets, :ticket_price);";
         $params = [
-            ":standortid" => $data['standortid'],
-            ":datum_von" => $data['datum_von'],
-            ":datum_bis" => $data['datum_bis'],
             ":name" => $data['name'],
-            ":beschreibung" => $data['beschreibung'],
+            ":description" => $data['description'],
+            ":location_id" => $data['location_id'],
+            ":start_date" => $data['start_date'],
+            ":end_date" => $data['end_date'],
             ":max_tickets" => $data['max_tickets'],
-            ":preis" => $data['preis']
+            ":ticket_price" => $data['ticket_price']
         ];
         try {
             $sth = $pdo->prepare($sql);
             $sth->execute($params);
             return $sth;
         } catch (PDOException $e) {
-            new \Blog\Library\ErrorMsg("Fehler beim Erstellen des Events.", $e);
+            new \Blog\Library\ErrorMsg("Fehler beim Schreiben des Events.", $e);
             die;
         }
     }
 
     public function deleteEvent($id) {
         $pdo = $this->linkDB();
-        $sql = "DELETE FROM ausstellung WHERE ausstellungid = :id;";
+        $sql = "DELETE FROM event WHERE event_id = :event_id;";
+        $params = [":event_id" => $id];
         try {
-            $sth = $pdo->prepare($sql);
-            $sth->execute([":id" => $id]);
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute($params);
+            return $stmt->rowCount();
         } catch (PDOException $e) {
             new \Blog\Library\ErrorMsg("Fehler beim Löschen des Events.", $e);
             die;

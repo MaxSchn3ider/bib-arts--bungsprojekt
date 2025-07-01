@@ -2,13 +2,14 @@
 
 namespace Blog\Model;
 
+use PDO;
 use PDOException;
 
-class StandortModel extends Database {
+class LocationModel extends Database {
 
-    public function getStandorte() {
+    public function getLocations() {
         $pdo = $this->linkDB();
-        $sql = "SELECT * FROM Standort ORDER BY standortid ASC;";
+        $sql = "SELECT * FROM location ORDER BY location_id ASC;";
         try {
             $sth = $pdo->prepare($sql);
             $sth->execute();
@@ -19,10 +20,10 @@ class StandortModel extends Database {
         }
     }
 
-    public function getStandort($standortid) {
+    public function getLocation($id) {
         $pdo = $this->linkDB();
-        $sql = "SELECT * FROM Standort WHERE standortid = :standortid;";
-        $params = [":standortid" => $standortid];
+        $sql = "SELECT * FROM location WHERE location_id = :location_id;";
+        $params = [":location_id" => $id];
         try {
             $sth = $pdo->prepare($sql);
             $sth->execute($params);
@@ -33,17 +34,17 @@ class StandortModel extends Database {
         }
     }
 
-    public function createStandort($data) {
+    public function createLocation($data) {
         $pdo = $this->linkDB();
-        $sql = "INSERT INTO Standort (strasse, hausnr, plz, ort, land, tel, email)
-                VALUES (:strasse, :hausnr, :plz, :ort, :land, :tel, :email);";
+        $sql = "INSERT INTO location (street, house_number, postal_code, city, country, phone, email)
+                VALUES (:street, :house_number, :postal_code, :city, :country, :phone, :email);";
         $params = [
-            ":strasse" => $data['strasse'],
-            ":hausnr" => $data['hausnr'],
-            ":plz" => $data['plz'],
-            ":ort" => $data['ort'],
-            ":land" => $data['land'],
-            ":tel" => $data['tel'],
+            ":street" => $data['street'],
+            ":house_number" => $data['house_number'],
+            ":postal_code" => $data['postal_code'],
+            ":city" => $data['city'],
+            ":country" => $data['country'],
+            ":phone" => $data['phone'],
             ":email" => $data['email']
         ];
         try {
@@ -56,26 +57,26 @@ class StandortModel extends Database {
         }
     }
 
-    public function updateStandort($standortid, $data) {
+    public function updateLocation($id, $data) {
         $pdo = $this->linkDB();
-        $sql = "UPDATE Standort SET
-                    strasse = :strasse,
-                    hausnr = :hausnr,
-                    plz = :plz,
-                    ort = :ort,
-                    land = :land,
-                    tel = :tel,
+        $sql = "UPDATE location SET
+                    street = :street,
+                    house_number = :house_number,
+                    postal_code = :postal_code,
+                    city = :city,
+                    country = :country,
+                    phone = :phone,
                     email = :email
-                WHERE standortid = :standortid;";
+                WHERE location_id = :location_id;";
         $params = [
-            ":strasse" => $data['strasse'],
-            ":hausnr" => $data['hausnr'],
-            ":plz" => $data['plz'],
-            ":ort" => $data['ort'],
-            ":land" => $data['land'],
-            ":tel" => $data['tel'],
+            ":street" => $data['street'],
+            ":house_number" => $data['house_number'],
+            ":postal_code" => $data['postal_code'],
+            ":city" => $data['city'],
+            ":country" => $data['country'],
+            ":phone" => $data['phone'],
             ":email" => $data['email'],
-            ":standortid" => $standortid
+            ":location_id" => $id
         ];
         try {
             $sth = $pdo->prepare($sql);
@@ -87,10 +88,10 @@ class StandortModel extends Database {
         }
     }
 
-    public function deleteStandort($standortid) {
+    public function deleteLocation($id) {
         $pdo = $this->linkDB();
-        $sql = "DELETE FROM Standort WHERE standortid = :standortid;";
-        $params = [":standortid" => $standortid];
+        $sql = "DELETE FROM location WHERE location_id = :location_id;";
+        $params = [":location_id" => $id];
         try {
             $sth = $pdo->prepare($sql);
             $sth->execute($params);

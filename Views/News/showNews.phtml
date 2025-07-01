@@ -6,7 +6,7 @@ include dirname(__DIR__).'/header.phtml';
     <table>
         <thead>
         <tr>
-            <th>Name</th>
+            <th>Titel</th>
             <th>Beschreibung</th>
             <th>Datum</th>
         </tr>
@@ -15,8 +15,8 @@ include dirname(__DIR__).'/header.phtml';
         <?php foreach ($news as $item): ?>
             <tr>
                 <td><?php echo htmlspecialchars($item['name']); ?></td>
-                <td><?php echo nl2br(htmlspecialchars($item['beschreibung'])); ?></td>
-                <td><?php echo date('d.m.Y', strtotime($item['datum'])); ?></td>
+                <td><?php echo nl2br(htmlspecialchars($item['description'])); ?></td>
+                <td><?php echo date('d.m.Y', strtotime($item['date'])); ?></td>
             </tr>
         <?php endforeach; ?>
         </tbody>

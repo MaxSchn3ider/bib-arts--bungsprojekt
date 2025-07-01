@@ -9,14 +9,12 @@ class AuthController
     private $model;
     private $view;
 
-    public function __construct($view)
-    {
+    public function __construct($view) {
         $this->model = new AuthModel();
         $this->view = $view;
     }
 
-    public function showAuthForm()
-    {
+    public function showLoginForm() {
         $this->view->setVars([
             'labels' => [
                 "email" => "E-Mail-Adresse",
@@ -30,8 +28,7 @@ class AuthController
         unset($_SESSION['auth_errors'], $_SESSION['auth_validData']);
     }
 
-    public function showRegistrationForm()
-    {
+    public function showRegistrationForm() {
         $this->view->setVars([
             'labels' => [
                 "email" => "E-Mail-Adresse",
@@ -69,25 +66,25 @@ class AuthController
 
     public function register() {
         $data = [
-            'vorname' => $_POST['vorname'] ?? '',
-            'nachname' => $_POST['nachname'] ?? '',
-            'straße' => $_POST['strasse'] ?? '',
-            'hausnr' => $_POST['hausnr'] ?? '',
-            'plz' => $_POST['plz'] ?? '',
-            'ort' => $_POST['ort'] ?? '',
-            'land' => $_POST['land'] ?? '',
-            'tel' => $_POST['tel'] ?? '',
+            'first_name' => $_POST['vorname'] ?? '',
+            'last_name' => $_POST['nachname'] ?? '',
+            'street' => $_POST['strasse'] ?? '',
+            'house_number' => $_POST['hausnr'] ?? '',
+            'postal_code' => $_POST['plz'] ?? '',
+            'city' => $_POST['ort'] ?? '',
+            'country' => $_POST['land'] ?? '',
+            'phone' => $_POST['tel'] ?? '',
             'email' => $_POST['email'] ?? '',
             'password' => $_POST['password'] ?? '',
             'password_repeat' => $_POST['password_repeat'] ?? '',
-            'isAdmin' => $_POST['isAdmin'] ?? false,
+            'is_admin' => $_POST['isAdmin'] ?? false,
         ];
 
         $result = $this->model->register($data);
 
         if ($result === true) {
             $this->view->setVars(['success' => 'Registrierung erfolgreich!']);
-            $this->view->render('Auth/showAuthForm');
+            $this->view->render('Auth/showLoginForm');
             exit;
         } else {
             $errors['register'] = is_string($result) ? $result : "Registrierung fehlgeschlagen.";

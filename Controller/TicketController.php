@@ -21,13 +21,13 @@ class TicketController {
 
     public function buyTicket() {
         $data = [
-            'userid' => $_POST['userid'],
-            'ausstellungid' => $_POST['ausstellungid'],
-            'kaufdatum' => date('Y-m-d'),
-            'gueltigkeit' => $_POST['gueltigkeit']
+            'user_id' => $_POST['user_id'] ?? null,
+            'event_id' => $_POST['event_id'] ?? null,
+            'price' => $_POST['price'] ?? null
         ];
-        $erg = $this->ticketModel->buyTicket($data);
-        $this->view->setVars(['ticket' => $erg]);
+        
+        $result = $this->ticketModel->createTicket($data);
+        $this->view->setVars(['ticket' => $result]);
     }
 
     public function deleteTicket() {

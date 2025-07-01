@@ -11,7 +11,7 @@ class AuthModel extends Database
     public function login(string $email, string $password)
     {
         $pdo = $this->linkDB();
-        $sql = "SELECT email, password, validUntil FROM user WHERE email = :email";
+        $sql = "SELECT email, password, valid_until FROM user WHERE email = :email";
         $params = [":email" => $email];
 
         try {
@@ -33,7 +33,7 @@ class AuthModel extends Database
 
         try {
             $now = new DateTime();
-            $validUntil = new DateTime($user['validUntil']);
+            $validUntil = new DateTime($user['valid_until']);
 
             if ($now > $validUntil) {
                 return "Ihr Passwort ist abgelaufen. Bitte setzen Sie ein neues über \"Passwort vergessen\".";
@@ -52,8 +52,8 @@ class AuthModel extends Database
         }
 
         $requiredFields = [
-            'email', 'password', 'straße', 'hausnr', 'ort', 'postleitzahl',
-            'land', 'vorname', 'nachname', 'tel'
+            'email', 'password', 'street', 'house_number', 'city', 'postal_code',
+            'country', 'first_name', 'last_name', 'phone'
         ];
 
         foreach ($requiredFields as $field) {
@@ -77,21 +77,21 @@ class AuthModel extends Database
 
         $hashedPassword = password_hash($data['password'], PASSWORD_DEFAULT);
 
-        $sql = "INSERT INTO user (email, password, straße, hausnr, ort, postleitzahl, land,vorname, nachname, tel, isAdmin) 
-                VALUES (:email, :password, :straße, :hausnr, :ort, :postleitzahl, :land,:vorname, :nachname, :tel, :isAdmin)";
+        $sql = "INSERT INTO user (email, password, street, house_number, city, postal_code, country, first_name, last_name, phone, is_admin) 
+                VALUES (:email, :password, :street, :house_number, :city, :postal_code, :country, :first_name, :last_name, :phone, :is_admin)";
 
         $params = [
             ':email' => $data['email'],
             ':password' => $hashedPassword,
-            ':straße' => $data['straße'],
-            ':hausnr' => $data['hausnr'],
-            ':ort' => $data['ort'],
-            ':postleitzahl'=> $data['postleitzahl'],
-            ':land'=> $data['land'],
-            ':vorname' => $data['vorname'],
-            ':nachname'=> $data['nachname'],
-            ':tel' => $data['tel'],
-            ':isAdmin' => $data['isAdmin'] ? 1 : 0,
+            ':street' => $data['street'],
+            ':house_number' => $data['house_number'],
+            ':city' => $data['city'],
+            ':postal_code'=> $data['postal_code'],
+            ':country'=> $data['country'],
+            ':first_name' => $data['first_name'],
+            ':last_name'=> $data['last_name'],
+            ':phone' => $data['phone'],
+            ':is_admin' => $data['is_admin'] ? 1 : 0,
         ];
 
         try {
@@ -109,7 +109,7 @@ class AuthModel extends Database
         try {
             $pdo = $this->linkDB();
 
-            $sql = "SELECT userid FROM user WHERE email = :email";
+            $sql = "SELECT user_id FROM user WHERE email = :email";
             $params = [':email' => $email];
 
             $stmt = $pdo->prepare($sql);
@@ -163,15 +163,16 @@ class AuthModel extends Database
 
 
             $sql = "UPDATE user 
-                    SET password = :password, validUntil = :validUntil
+                    SET password = :password, valid_until = :valid_until
                     WHERE email = :email";
 
             $stmt = $pdo->prepare($sql);
-            return $stmt->execute([
+            $params = [
                 ':email' => $email,
                 ':password' => $hashedPassword,
-                ':validUntil' => $validUntil
-            ]);
+                ':valid_until' => $validUntil
+            ];
+            return $stmt->execute($params);
         } catch (PDOException $e) {
             new \Blog\Library\ErrorMsg("Fehler beim Aktualisieren der Daten.", $e);
             die;
@@ -192,16 +193,16 @@ class AuthModel extends Database
         }
         $hashedPassword = password_hash($newpw, PASSWORD_DEFAULT);
 
-        $sql = "INSERT INTO user (email, password) 
-                    VALUES (:email, :password)";
+        $sql = "UPDATE user SET password = :password WHERE email = :email";
 
         try{
             $pdo = $this->linkDB();
             $stmt = $pdo->prepare($sql);
-            return $stmt->execute([
+            $params = [
                 ':email' => $email,
                 ':password' => $hashedPassword,
-            ]);
+            ];
+            return $stmt->execute($params);
         } catch (PDOException $e) {
             new \Blog\Library\ErrorMsg("Fehler beim Schreiben der Daten.", $e);
             die;
